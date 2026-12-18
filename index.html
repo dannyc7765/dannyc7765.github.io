@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Chen · Software testing and evaluation</title>
+<meta name="description" content="Emory CS senior (May 2027). Projects in testing, data validation and LLM evaluation, with evidence and known limits.">
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#161a2b;--mute:#575d70;--line:#dddcd4;--acc:#2440a8}
+@media (prefers-color-scheme:dark){:root{--bg:#11131b;--card:#181b26;--ink:#eceef5;--mute:#a4aabd;--line:#2c3040;--acc:#97abff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header{padding:4.5rem 0 2rem}h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;letter-spacing:-.025em;margin:.2rem 0 1rem}
+h2{margin:.1rem 0 .4rem;font-size:1.45rem;letter-spacing:-.01em}
+a{color:var(--acc);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.who,.kind{color:var(--mute);margin:0;font-size:.9rem}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem;margin:1rem 0 0;font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.6rem;margin:0 0 1.25rem}
+.q{margin:0 0 1rem}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;border-block:1px solid var(--line);padding:.9rem 0}
+.nums b{display:block;font:700 1.6rem/1.2 ui-monospace,"SF Mono",Consolas,monospace}.nums span{color:var(--mute);font-size:.85rem;display:block}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin-top:1rem}
+dl{margin:1rem 0 0}dt{font-weight:700;font-size:.9rem}dd{margin:0 0 .6rem;color:var(--mute)}
+img.demo{max-width:24rem;margin-inline:auto}
+footer{color:var(--mute);font-size:.9rem;padding:1.5rem 0 3rem}
+</style></head><body><div class="wrap">
+<header><p class="who">Daniel Chen · Emory University, B.A. Computer Science, May 2027 · Atlanta</p>
+<h1>I find out where software and AI systems are wrong.</h1>
+<p>Each project below states what was measured, what I did, and where it falls short. I'm looking for full-time QA automation, software, data or AI evaluation roles from May 2027.</p>
+<p class="links"><a href="mailto:danny.chen@emory.edu">Email</a> <a href="https://github.com/dannyc7765">GitHub</a> <a href="https://www.linkedin.com/in/daniel-chen-cs/">LinkedIn</a> <a href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a></p></header>
+<main>
+<article>
+<p class="kind">Live app · LLM evaluation</p><h2>CiteFirst</h2><p class="q">A Q&amp;A site for Emory degree rules that shows the exact text behind every answer, and says when it doesn't know.</p>
+<div class="nums"><div><b>82%</b><span>of answerable test questions right</span></div><div><b>2%</b><span>for the same model with no documents</span></div><div><b>1 / 50</b><span>unanswerable questions got a made-up answer</span></div></div><img src="img/citefirst-demo.gif" alt="CiteFirst answering a question with quotes from the source pages" class="demo" loading="lazy">
+<dl><dt>My part</dt><dd>Set the goal, budget and rules, got Emory's written permission, and graded 50 answers without seeing the AI grader's scores.</dd><dt>Known limits</dt><dd>Search missed the needed passage 6 times in 50, and all 6 answers failed. The test set is small and AI-written.</dd></dl>
+<p class="links"><a href="https://citefirst.onrender.com/">Try it</a> <a href="https://github.com/dannyc7765/citefirst">Code</a> <a href="https://github.com/dannyc7765/citefirst/blob/main/eval/RESULTS.md">Full results</a></p></article>
+<article>
+<p class="kind">Backend · Concurrency testing</p><h2>Transactional API Engine</h2><p class="q">A purchase API that must never oversell stock or overdraw a wallet, however many requests arrive at once.</p>
+<div class="nums"><div><b>3 of 10</b><span>simultaneous $30 orders succeed on a $100 wallet</span></div><div><b>77</b><span>tests against the API and database</span></div></div>
+<dl><dt>My part</dt><dd>Set requirements, reviewed changes and chose to merge two money paths into one, so auth and idempotency are built once.</dd><dt>Known limits</dt><dd>A green test suite missed two critical flaws that only code review caught. Both are written up. The rate limiter is single-process.</dd></dl>
+<p class="links"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a> <a href="https://dannyc7765.github.io/transactional-api-engine/">Test report</a> <a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">Incident log</a></p></article>
+<article>
+<p class="kind">SQL · Data validation</p><h2>ICU Mortality Subgroup Audit</h2><p class="q">Does a mortality model work equally well for every patient group? On this data, no.</p>
+<div class="nums"><div><b>2,930</b><span>implausible monitor values caught before modeling</span></div><div><b>0.56–0.60</b><span>AUROC for patients 80+, close to chance</span></div><div><b>0.84 vs 0.75</b><span>the APACHE IVa clinical score beat my models</span></div></div><img src="img/icu-subgroups.png" alt="Dashboard of model performance by patient subgroup with confidence intervals" class="" loading="lazy">
+<dl><dt>My part</dt><dd>Set the scope and evaluation design, asked for a fair paired comparison, and built the Power BI dashboard by hand.</dd><dt>Known limits</dt><dd>A 2,520-stay demo dataset. Models are deliberately simple and not for clinical use.</dd></dl>
+<p class="links"><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a> <a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit/blob/main/reports/REPORT.md">Report</a></p></article>
+<article>
+<p class="kind">Experiment design</p><h2>LLM Wrong-Answer Evaluation</h2><p class="q">How often does a small model invent an answer to a question it can't answer?</p>
+<div class="nums"><div><b>72.5–100%</b><span>of unanswerable questions still got an answer</span></div><div><b>400</b><span>held-out SQuAD 2.0 questions, run once</span></div></div>
+<dl><dt>My part</dt><dd>Kept a tuning rule fixed before any results, approved the frozen config, and hand-labeled 50 failures blind.</dd><dt>Known limits</dt><dd>One 1.5B model on CPU and 23 test articles, so intervals are rough.</dd></dl>
+<p class="links"><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></p></article>
+<article>
+<p class="kind">Test automation</p><h2>Juice Shop Test Harness</h2><p class="q">UI and API tests for a deliberately insecure web store.</p>
+<div class="nums"><div><b>34</b><span>Playwright tests</span></div><div><b>4</b><span>known vulnerabilities tracked as expected failures</span></div></div>
+<dl><dt>My part</dt><dd>Set the test strategy and reviewed what each test checks.</dd><dt>Known limits</dt><dd>Chromium only, pinned to Juice Shop v20.2.0.</dd></dl>
+<p class="links"><a href="https://github.com/dannyc7765/juice-shop-automation-harness">Code</a> <a href="https://dannyc7765.github.io/juice-shop-automation-harness/">Test report</a></p></article>
+</main>
+</div></body></html>
