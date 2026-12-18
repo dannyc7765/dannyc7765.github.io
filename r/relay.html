@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title>
+<script>
+(async function(){
+  var k=new URLSearchParams(location.search).get('f')||'SWE';
+  if(!/^(SWE|QA|Data_AI)$/.test(k)) return;
+  var name='Daniel_Chen_Resume_'+k+'.pdf';
+  var buf=await fetch(name).then(function(r){return r.arrayBuffer()});
+  var t=window.opener||window.parent;
+  t.postMessage({resumeRelay:true,name:name,buf:buf},'*');
+})();
+</script>
