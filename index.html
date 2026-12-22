@@ -4,322 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Chen · Software Engineer</title>
-<meta name="description" content="Software engineer and Emory CS senior, graduating May 2027. Ten projects in AI systems, full-stack web, backend, data and testing, with measured results.">
+<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027. Watch an LLM engine I built in C++ race the standard library, then try my live projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
 <meta property="og:title" content="Daniel Chen · Software Engineer">
-<meta property="og:description" content="Emory CS, May 2027. An LLM inference engine in C++, a data pipeline on AWS, live web apps and more, with measured results.">
+<meta property="og:description" content="I built an AI engine from scratch in C++. Watch it race the standard library.">
 <meta property="og:image" content="https://dannyc7765.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232440a8'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f6f6f2;--card:#fff;--ink:#141826;--mute:#5a6072;--line:#e0dfd6;--acc:#2440a8;--accbg:#e9edfb;--ok:#127a46;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fbe7e5;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1118;--card:#171a24;--ink:#eceef5;--mute:#a2a8ba;--line:#2a2e3d;--acc:#9cb0ff;--accbg:#1e2540;--ok:#5fd394;--okbg:#14301f;--bad:#ff8a80;--badbg:#3a1714}}
-*{box-sizing:border-box}
-img{max-width:100%;height:auto}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--char:#17110f;--clay:#241a17;--fire:#ff6b2c;--paper:#fff;--ink:#1b1412;--mute:#665a55;--line:#e4dcd7;--soft:#f5f0ec;--link:#b83c06;--card:#fff;--ok:#127a46;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fbe7e5;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#1d1614;--ink:#f5eeea;--mute:#b9aba4;--line:#3d312c;--soft:#17110f;--link:#ff9a6b;--card:#261d1a;--ok:#5fd394;--okbg:#14301f;--bad:#ff8a80;--badbg:#3a1714}}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
-a{color:var(--acc);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
-.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 .5rem}
-.mute{color:var(--mute)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;font-size:.95rem}
-nav b{font-weight:700}
-nav .links{display:flex;gap:1.2rem}
-nav .links a{color:var(--ink);text-decoration:none}
-nav .links a:hover{color:var(--acc)}
-@media (max-width:560px){nav .links{display:none}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:750;font-stretch:88%;text-wrap:balance}
+p{margin:0}img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.w{max-width:74rem;margin:auto;padding:0 1.25rem}
 
 /* hero */
-.hero{padding:3.5rem 0 2.5rem}
-.pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--okbg);color:var(--ok);font-weight:600;font-size:.85rem;padding:.3rem .75rem;border-radius:99px;margin-bottom:1.25rem}
-.pill:before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
-.hero h1{font-size:clamp(2.3rem,6.5vw,3.9rem);margin:0 0 1.1rem;max-width:16ch}
-.hero h1 em{font-style:normal;color:var(--acc)}
-.hero p.lede{font-size:1.15rem;max-width:40rem;margin:0 0 1.75rem;color:var(--mute)}
-.hero p.lede strong{color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.15rem;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);font-size:.95rem}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
-@media (prefers-color-scheme:dark){.btn.primary{color:#0f1118}}
-.btn:hover{transform:translateY(-1px)}
+.top{background:var(--char);color:#fff}
+.top a{color:#fff}
+nav{display:flex;justify-content:space-between;gap:1rem;padding:1.2rem 0;font-weight:600}
+nav div{display:flex;gap:1.3rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:2.2rem 0 1.8rem;display:grid;grid-template-columns:1.35fr 1fr;gap:1.5rem 3rem;align-items:end}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.9rem)}
+.hero p{color:#d9ccc5;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 1.15rem;font-weight:650;text-decoration:none;border:2px solid #fff;color:#fff;background:none;font:650 1rem Archivo,sans-serif;cursor:pointer}
+.btn.f{background:var(--fire);border-color:var(--fire);color:#1b0d06!important}
+.lane{display:grid;grid-template-columns:11rem 1fr 6.5rem;gap:1.2rem;align-items:center;padding:.8rem 0;border-top:1px solid #43342e}
+.lane b{display:block;font-size:1.2rem}.lane small{color:#b9aba4;font-size:.9rem}
+.lane canvas{width:100%;display:block;aspect-ratio:64/8}
+.lane .t{font:700 1.9rem/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.under{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding:1rem 0 2.2rem;color:#b9aba4;font-size:.95rem}
+.under p{max-width:60rem}.under .btn{flex:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.lane{grid-template-columns:1fr auto;gap:.5rem}.lane canvas{grid-column:1/-1;order:3}.under{flex-direction:column;align-items:flex-start}nav .x{display:none}}
 
-/* proof strip */
-.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:2.5rem 0 0}
-.proof div{background:var(--card);padding:1.1rem 1.2rem}
-.proof b{display:block;font:700 1.75rem/1.1 var(--mono)}
-.proof span{display:block;font-size:.85rem;color:var(--mute);margin-top:.3rem}
-@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}}
+/* kiln facts */
+.facts{background:var(--fire);color:#1b0d06}
+.facts .w{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-block:1.6rem}
+.facts b{display:block;font-size:2rem;line-height:1.1;font-stretch:85%}.facts span{font-size:.98rem;line-height:1.35;display:block}
+.facts p{grid-column:1/-1;font-weight:600}.facts a{color:#1b0d06}
+@media (max-width:760px){.facts .w{grid-template-columns:1fr 1fr}}
 
-section{padding:3.5rem 0 0}
-section>h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin:0 0 .5rem}
-section>p.sub{color:var(--mute);margin:0 0 1.75rem;max-width:42rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.6rem}
+section{padding:4.5rem 0}
+.alt{background:var(--soft)}
+section h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.lead{color:var(--mute);font-size:1.1rem;max-width:44rem;margin:.9rem 0 1.8rem}
 
-/* featured */
-.feature{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:start}
-.feature img{width:100%;max-width:300px;justify-self:center;border:1px solid var(--line);border-radius:10px;display:block}
-@media (max-width:760px){.feature{grid-template-columns:1fr}.feature img{max-width:260px}}
-.feature h3{font-size:1.6rem;margin:0 0 .5rem}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:1.25rem 0;font-size:.95rem}
-.kv b{font-family:var(--mono);font-size:1.05rem}
-.kv span{color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
-.tags li{font:600 .75rem/1 var(--mono);padding:.35rem .55rem;border-radius:5px;background:var(--accbg);color:var(--acc)}
-.row{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1.25rem;font-weight:600}
-.note{font-size:.9rem;color:var(--mute);border-left:3px solid var(--line);padding-left:.8rem;margin:1rem 0 0}
-
-/* kiln */
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:center}
-.shots img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
-@media (max-width:760px){.shots{grid-template-columns:1fr}}
-
-/* race demo */
-.demo-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.25rem}
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.toggle button{font:inherit;font-size:.9rem;font-weight:600;padding:.55rem .9rem;border:0;background:var(--card);color:var(--mute);cursor:pointer}
-.toggle button[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
-.run{font:inherit;font-weight:600;font-size:.9rem;padding:.55rem 1rem;border-radius:8px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-@media (prefers-color-scheme:dark){.run{color:#0f1118}}
-.run:disabled{opacity:.5;cursor:default}
-.demo-grid{display:grid;grid-template-columns:1fr 13rem;gap:1.5rem}
+/* demo */
+.card{background:var(--card);border:1px solid var(--line);padding:1.5rem}
+.demo-top{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}
+.toggle{display:inline-flex;border:2px solid var(--ink)}
+.toggle button{font:650 1rem Archivo,sans-serif;min-height:44px;padding:0 1rem;border:0;background:none;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.run{font:650 1rem Archivo,sans-serif;min-height:48px;padding:0 1.2rem;border:0;background:var(--fire);color:#1b0d06;cursor:pointer}
+.run:disabled{opacity:.5}
+.demo-grid{display:grid;grid-template-columns:1fr 14rem;gap:1.5rem}
 @media (max-width:700px){.demo-grid{grid-template-columns:1fr}}
 .reqs{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
-.req{border:1px solid var(--line);border-radius:8px;padding:.55rem .3rem;text-align:center;font:600 .8rem/1.3 var(--mono);color:var(--mute);transition:background .2s,color .2s,border-color .2s}
-.req small{display:block;font-weight:400;font-size:.7rem}
-.req.wait{border-color:var(--acc);color:var(--acc)}
+.req{border:1px solid var(--line);padding:.6rem .2rem;text-align:center;font:650 .9rem/1.3 var(--mono);color:var(--mute)}
+.req small{display:block;font-weight:400;font-size:.8rem}
+.req.wait{border-color:var(--fire);color:var(--link)}
 .req.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .req.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.wallet{border:1px solid var(--line);border-radius:10px;padding:1rem;text-align:center}
-.wallet b{display:block;font:700 2.3rem/1.1 var(--mono);transition:color .2s}
-.wallet b.neg{color:var(--bad)}
-.wallet b.good{color:var(--ok)}
-.wallet span{font-size:.8rem;color:var(--mute)}
-.log{font:.8rem/1.55 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;margin-top:1rem;height:9.5rem;overflow:auto;white-space:pre-wrap}
-.verdict{margin-top:1rem;font-weight:600;min-height:1.6em}
+.wallet{border:1px solid var(--line);padding:1.1rem;text-align:center}
+.wallet b{display:block;font:700 2.6rem/1.1 var(--mono)}
+.wallet b.neg{color:var(--bad)}.wallet b.good{color:var(--ok)}
+.wallet span{color:var(--mute);font-size:.9rem}
+.log{font:.85rem/1.55 var(--mono);background:var(--soft);padding:.75rem .9rem;margin-top:1rem;height:9.5rem;overflow:auto;white-space:pre-wrap}
+.verdict{margin-top:1rem;font-weight:700;min-height:3em}
 .verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.note{color:var(--mute);font-size:.95rem;margin-top:1.1rem;max-width:62rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.2rem;font-weight:650}
 
-/* projects grid */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-.proj h3{font-size:1.25rem;margin:.1rem 0 .4rem}
-.proj .big{font:700 1.5rem/1.2 var(--mono);margin:.9rem 0 .1rem}
-.proj .bigl{font-size:.85rem;color:var(--mute)}
-.proj p{margin:.4rem 0 0}
-.proj img{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:1rem;display:block}
-.proj .row{margin-top:1rem;font-size:.95rem}
+/* projects */
+.p{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center}
+.p.r{grid-template-columns:1.35fr 1fr}.p.r>div:first-child{order:2}
+.p h2{margin-bottom:.9rem}.p p{margin-bottom:.8rem}
+.p .m{color:var(--mute)}
+.shot{border:1px solid var(--line);width:100%}
+@media (max-width:820px){.p,.p.r{grid-template-columns:1fr;gap:1.5rem}.p.r>div:first-child{order:0}section{padding:3.2rem 0}}
+.ba{display:grid;gap:1.6rem}
+.ba h3{font-size:1.15rem;margin-bottom:.6rem}
+.bar{display:grid;grid-template-columns:4rem 1fr;gap:.7rem;align-items:center;margin:.4rem 0}
+.bar i{display:block;font-style:normal;height:3rem;background:var(--mute);color:var(--paper);font:700 1.15rem/3rem Archivo,sans-serif;padding-left:.8rem;white-space:nowrap}
+.bar.n i{background:var(--fire);color:var(--ink)}
+.bar.n i.out{position:relative;padding:0}.bar.n i.out span{position:absolute;left:calc(100% + .7rem)}
 
-/* how I work */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-@media (max-width:760px){.how{grid-template-columns:1fr}}
-.how h3{font-size:1.05rem;margin:0 0 .4rem}
-.how p{margin:0;color:var(--mute);font-size:.95rem}
-.how a{font-size:.9rem;font-weight:600;display:inline-block;margin-top:.6rem}
+/* more */
+.more{list-style:none;margin:1.8rem 0 0;padding:0}
+.more li{display:grid;grid-template-columns:17rem 1fr auto;gap:.3rem 1.5rem;padding:1rem 0;border-top:1px solid var(--line);align-items:baseline}
+.more b{font-size:1.1rem}.more span{color:var(--mute)}.more div{display:flex;gap:1rem;font-weight:650}
+@media (max-width:760px){.more li{grid-template-columns:1fr}}
 
-/* contact */
-.contact{margin:4rem 0 0;padding:2.5rem 1.6rem;text-align:center}
-.contact h2{margin:0 0 .5rem;font-size:1.8rem}
-.contact p{color:var(--mute);margin:0 0 1.5rem}
-.contact .cta{justify-content:center}
-footer{color:var(--mute);font-size:.85rem;text-align:center;padding:2rem 0 3rem}
+.end{background:var(--char);color:#fff}
+.end h2{max-width:18ch}.end p{color:#d9ccc5;font-size:1.1rem;max-width:44rem;margin-top:1rem}
+footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}footer a{color:#d9ccc5}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<nav aria-label="Main">
-  <b>Daniel Chen</b>
-  <div class="links"><a href="#kiln">Kiln</a><a href="#projects">Projects</a><a href="#citefirst">CiteFirst</a><a href="#demo">Concurrency demo</a><a href="#contact">Contact</a></div>
-</nav>
-
-<header class="hero">
-  <div class="pill">Open to full-time roles from May 2027</div>
-  <h1>I build software and <em>measure</em> how well it works.</h1>
-  <p class="lede">Software engineer and Emory CS senior working in <strong>Python, TypeScript, C++ and SQL</strong>. I built an LLM inference engine from scratch, a data pipeline that runs on AWS, and web apps you can try right now.</p>
-  <div class="cta">
-    <a class="btn primary" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a>
-    <a class="btn" href="#projects">See the projects</a>
-    <a class="btn" href="https://github.com/dannyc7765">GitHub</a>
-    <a class="btn" href="mailto:danny.chen@emory.edu">Email me</a>
+<div class="top"><div class="w">
+  <nav aria-label="Main"><span>Daniel Chen</span><div><a class="x" href="#demo">Demo</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+  <header class="hero">
+    <h1>I built an AI engine from scratch. Watch it race.</h1>
+    <div>
+      <p>I'm Daniel, a computer science senior at Emory, graduating May 2027. Kiln is my C++ engine for running language models. Here it writes eight replies at once on my laptop, against two engines people really use.</p>
+      <div class="cta"><a class="btn f" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a><a class="btn" href="https://github.com/dannyc7765">GitHub</a><a class="btn" href="mailto:danny.chen@emory.edu">Email me</a></div>
+    </div>
+  </header>
+  <div id="race">
+    <div class="lane"><div><b style="color:#ff8a55">Kiln</b><small>mine, 3,500 lines of C++</small></div><canvas aria-hidden="true"></canvas><div class="t">2.6s</div></div>
+    <div class="lane"><div><b>llama.cpp</b><small>popular C++ engine</small></div><canvas aria-hidden="true"></canvas><div class="t">2.9s</div></div>
+    <div class="lane"><div><b>transformers</b><small>Hugging Face's library</small></div><canvas aria-hidden="true"></canvas><div class="t">16.4s</div></div>
   </div>
-  <div class="proof" role="list">
-    <div role="listitem"><b>6.2x</b><span>faster decoding than Hugging Face transformers at batch 8, with identical output</span></div>
-    <div role="listitem"><b>20,846</b><span>job postings from 200 companies in the first run of my data pipeline</span></div>
-    <div role="listitem"><b>82%</b><span>answer accuracy for CiteFirst on a frozen test set (2% without documents)</span></div>
-    <div role="listitem"><b>850+</b><span>automated tests across seven public repos</span></div>
-  </div>
-</header>
+  <div class="under"><p>Each row is one reply and each square is one token, about a word or less. This replays my benchmark at its measured speeds: 193, 174 and 31 tokens per second. It covers writing time only, with a 0.5B model at 16-bit. With 4-bit weights, llama.cpp wins.</p><button class="btn" id="again" type="button">Race again</button></div>
+</div></div>
+
+<div class="facts"><div class="w">
+  <div><b>Identical</b><span>output to Hugging Face transformers, token for token</span></div>
+  <div><b>2.2x</b><span>more conversations in the same memory, using a paged cache</span></div>
+  <div><b>3.7x</b><span>shorter typical wait for the first word than fixed batches</span></div>
+  <div><b>16</b><span>replies streamed at once through an OpenAI-compatible server</span></div>
+  <p>Built with Claude Code. <a href="https://github.com/dannyc7765/kiln">Code</a> · <a href="https://github.com/dannyc7765/kiln/blob/main/WRITEUP.md">How it works, and two things I got wrong first</a> · <a href="https://github.com/dannyc7765/kiln/blob/main/BENCHMARKS.md">Every benchmark</a></p>
+</div></div>
+
+<!-- KILN IN MY OWN WORDS: write 3 short answers, then delete the word "hidden".
+     What did you decide? What broke? What would you do differently? -->
+<section id="kiln-notes" class="alt" hidden><div class="w"><h2>What I decided, what broke, what I'd change</h2><p class="lead"></p></div></section>
 
 <main>
-
-<section id="kiln" aria-labelledby="ki-h">
-  <p class="eyebrow">Featured · AI systems</p>
-  <h2 id="ki-h">Kiln: an LLM inference engine written from scratch</h2>
-  <p class="sub">About 3,500 lines of C++20 that load a language model and generate text, with no machine learning framework underneath. Its output matches Hugging Face transformers token for token.</p>
-  <div class="card">
-    <div class="shots">
-      <img src="img/kiln-decode.png" alt="Bar chart of decode speed. At batch 8: Kiln 193 tokens per second, llama.cpp 174, transformers 31. At batch 1: 29, 29 and 19." width="1344" height="704">
-      <img src="img/kiln-demo.gif" alt="Terminal recording of Kiln streaming a chat reply and handling 8 clients at once" width="985" height="694" loading="lazy">
-    </div>
-    <div class="kv">
-      <b>6.2x</b><span>faster decoding than transformers at batch 8, and on par with llama.cpp at 16-bit</span>
-      <b>1.5x</b><span>throughput from continuous batching, with 3.7x lower median time to first token</span>
-      <b>2.2x</b><span>more simultaneous sequences in the same memory with a paged KV cache</span>
-      <b>148/s</b><span>tokens streamed across 16 clients through an OpenAI-compatible server</span>
-    </div>
-    <p class="note">Where it loses: with 4-bit weights, llama.cpp is faster, by 1.4x at batch 1 and 1.1x at batch 8. The benchmarks page has every number. Built with Claude Code.</p>
-    <ul class="tags" aria-label="Built with"><li>C++20</li><li>AVX2</li><li>Multithreading</li><li>CMake</li><li>Python</li></ul>
-    <div class="row"><a href="https://github.com/dannyc7765/kiln">Code</a><a href="https://github.com/dannyc7765/kiln/blob/main/BENCHMARKS.md">Benchmarks</a><a href="https://github.com/dannyc7765/kiln/blob/main/WRITEUP.md">Write-up</a></div>
-  </div>
-</section>
-
-<section id="projects" aria-labelledby="pr-h">
-  <p class="eyebrow">More work</p>
-  <h2 id="pr-h">Projects</h2>
-  <p class="sub">Each public repo has instructions to run it, its test results, and a list of what it doesn't do.</p>
-  <div class="grid">
-    <article class="card proj">
-      <p class="eyebrow">Live · Python, AWS, Terraform, dbt</p>
-      <h3>Reqtrail</h3>
-      <p>Job boards show what is open today, not how long it has been open. Reqtrail snapshots 200 company boards and publishes the history as a site, an API and free datasets.</p>
-      <div class="big">200 companies</div><div class="bigl">20,846 postings in the first run, December 22, 2026</div>
-      <img src="img/reqtrail.png" alt="Reqtrail's company table with open postings and median days since published" width="1200" height="820" loading="lazy">
-      <div class="row"><a href="https://dwkweogb3sy3v.cloudfront.net">Live site ↗</a><a href="https://github.com/dannyc7765/reqtrail">Code</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Team of 6 · Next.js, TypeScript, Supabase</p>
-      <h3>Debatabase</h3>
-      <p>Research app for the Emory debate team. I merged 16 pull requests, and 11 debaters used the app over a 4-week period.</p>
-      <div class="big">2.57 s → 0.34 s</div><div class="bigl">scouting page load, after cutting 13 data requests to 2</div>
-      <p>I also built a client cache that shares requests in flight, and the benchmark comparing keyword, semantic and hybrid search.</p>
-      <p class="note">The code is private because it belongs to the team.</p>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Live · Next.js, TypeScript, PostgreSQL</p>
-      <h3>WFLCheck</h3>
-      <p>Paste a Roblox trade from Discord and get a win, fair or lose verdict. The parser runs in the browser and handles typos and slang.</p>
-      <div class="big">720 items</div><div class="bigl">in the catalog, backed by 299 unit tests</div>
-      <div class="row"><a href="https://wflcheck.com">wflcheck.com ↗</a><a href="https://github.com/dannyc7765/wflcheck">Code</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Chrome extension · JavaScript</p>
-      <h3>Ghost Job Detector</h3>
-      <p>Scores LinkedIn and Indeed listings for ghost-job risk, gives a reason for every point, and tracks your applications.</p>
-      <div class="big">0 requests</div><div class="bigl">sent anywhere: all data stays in your browser</div>
-      <div class="row"><a href="https://github.com/dannyc7765/ghost-job-detector">Code</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Backend · Python, FastAPI, PostgreSQL</p>
-      <h3>Transactional API Engine</h3>
-      <p>Purchase API with row locks, bearer-token auth and idempotency keys. The tests kill the database connection mid-purchase to prove the rollback.</p>
-      <div class="big">77 tests</div><div class="bigl">14 concurrency · 54 functional · 9 contract</div>
-      <p class="note">Code review found two critical flaws the green test suite missed: a client could set its own price, or spend another user's wallet. Both were fixed, regression-tested and written up.</p>
-      <div class="row"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Data · SQL, Python, Power BI</p>
-      <h3>ICU Mortality Subgroup Audit</h3>
-      <p>Does a mortality model work equally well for every patient group? A DuckDB SQL pipeline over 2,520 ICU stays, with 91 data-validation checks.</p>
-      <div class="big">0.56–0.60</div><div class="bigl">AUROC for patients 80+, close to chance</div>
-      <p>Hospital-grouped cross-validation, plus an honest result: the clinical APACHE IVa score beat my models (0.84 vs 0.75).</p>
-      <img src="img/icu-subgroups.png" alt="Power BI dashboard: model AUROC by patient subgroup with confidence intervals" width="1992" height="1152" loading="lazy">
-      <div class="row"><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit/blob/main/reports/REPORT.md">Report</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">AI evaluation · Python, Hugging Face</p>
-      <h3>LLM Wrong-Answer Evaluation</h3>
-      <p>How often does a small model invent an answer to a question that has none? A 1.5B model on 400 held-out SQuAD 2.0 questions, in four setups, run once.</p>
-      <div class="big">72.5–100%</div><div class="bigl">of unanswerable questions still got an answer</div>
-      <p>I hand-labeled 50 failures to check the AI's labels (Cohen's κ 0.64).</p>
-      <div class="row"><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Test automation · Playwright, TypeScript</p>
-      <h3>OWASP Juice Shop Test Harness</h3>
-      <p>UI and API tests for a deliberately insecure web store: page objects, a typed API client, a smoke gate and 2 parallel CI shards.</p>
-      <div class="big">34 tests</div><div class="bigl">4 real vulnerabilities tracked as expected failures</div>
-      <p>The four: SQL injection, IDOR, XSS and missing server-side validation.</p>
-      <div class="row"><a href="https://github.com/dannyc7765/juice-shop-automation-harness">Code</a><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">Report</a></div>
-    </article>
-  </div>
-</section>
-
-<section id="citefirst" aria-labelledby="cf-h">
-  <p class="eyebrow">A closer look · live app</p>
-  <h2 id="cf-h">CiteFirst: an AI that has to show its sources</h2>
-  <p class="sub">Students ask about Emory degree rules. Every answer quotes the official page, and code checks that each quote really appears there. If the pages don't say, it answers "I don't know."</p>
-  <div class="card feature">
-    <div>
-      <h3>Measured once, on questions it had never seen</h3>
-      <div class="kv">
-        <b>82%</b><span>of answerable questions right</span>
-        <b>2%</b><span>the same model without the documents</span>
-        <b>1 / 50</b><span>unanswerable questions got a made-up answer</span>
-        <b>Every</b><span>quote is checked against the source page before it is shown</span>
-        <b>233 + 18</b><span>unit tests and browser tests in CI, 90% coverage</span>
-      </div>
-      <p class="note">What went wrong: search missed the needed passage in 6 of 50 cases, and all 6 answers failed. The test set is small. Both are written up in the results.</p>
-      <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Claude API</li><li>BM25</li><li>pytest</li><li>Playwright</li></ul>
-      <div class="row"><a href="https://citefirst.onrender.com/">Try it ↗</a><a href="https://github.com/dannyc7765/citefirst/blob/main/eval/RESULTS.md">Full results</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div>
-    </div>
-    <img src="img/citefirst-demo.gif" alt="CiteFirst answering a question with exact quotes and links to the source pages" width="480" height="820" loading="lazy">
-  </div>
-</section>
-
-<section id="demo" aria-labelledby="demo-h">
-  <p class="eyebrow">Interactive · Transactional API Engine</p>
-  <h2 id="demo-h">Ten people press "Buy" at the same moment</h2>
-  <p class="sub">A wallet holds $100 and each order costs $30. Only 3 orders can be paid for. Without a database lock, all 10 requests read $100 at once and every one goes through. Run it both ways.</p>
+<section id="demo" class="alt"><div class="w">
+  <h2>Ten people press "Buy" at the same moment</h2>
+  <p class="lead">The wallet holds $100 and each order costs $30, so only 3 can go through. Send the orders without a lock, then with one.</p>
   <div class="card">
     <div class="demo-top">
-      <div class="toggle" role="group" aria-label="Locking mode">
-        <button type="button" data-mode="none" aria-pressed="true">No lock</button>
-        <button type="button" data-mode="lock" aria-pressed="false">Row lock</button>
-      </div>
-      <button type="button" class="run" id="run">▶ Send 10 orders</button>
+      <div class="toggle" role="group" aria-label="Locking mode"><button type="button" data-mode="none" aria-pressed="true">No lock</button><button type="button" data-mode="lock" aria-pressed="false">Row lock</button></div>
+      <button type="button" class="run" id="run">Send 10 orders</button>
     </div>
     <div class="demo-grid">
-      <div>
-        <div class="reqs" id="reqs" aria-hidden="true"></div>
-        <div class="log" id="log" aria-live="polite">Pick a mode and send the orders.</div>
-      </div>
-      <div>
-        <div class="wallet"><span>Wallet balance</span><b id="bal">$100</b><span id="orders">0 orders</span></div>
-        <div class="verdict" id="verdict" role="status"></div>
-      </div>
+      <div><div class="reqs" id="reqs" aria-hidden="true"></div><div class="log" id="log" aria-live="polite">Pick a mode and send the orders.</div></div>
+      <div><div class="wallet"><span>Wallet balance</span><b id="bal">$100</b><span id="orders">0 orders</span></div><div class="verdict" id="verdict" role="status"></div></div>
     </div>
-    <p class="note">This page simulates the race in your browser. The real test sends 10 parallel HTTP requests to the FastAPI service on PostgreSQL. It asserts exactly three <code>201</code> responses and seven <code>402</code>, a $10.00 balance and three orders. The fix is one <code>SELECT … FOR NO KEY UPDATE</code>, which makes each purchase wait its turn.</p>
-    <div class="row"><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/tests/concurrency/test_wallet_concurrency.py">The real test</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Test report (77 passing)</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">Incident write-ups</a></div>
+    <p class="note">This is a simulation. The real version is my Transactional API Engine, where a test fires 10 parallel requests at a PostgreSQL database and expects exactly 3 orders and $10 left.</p>
+    <div class="links"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/tests/concurrency/test_wallet_concurrency.py">The real test</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report: 77 tests passing</a></div>
   </div>
-</section>
+</div></section>
 
-<section aria-labelledby="how-h">
-  <p class="eyebrow">How I work</p>
-  <h2 id="how-h">Habits you can check in the repos</h2>
-  <div class="how">
-    <div class="card"><h3>Freeze, then test once</h3><p>The configuration is locked before the held-out test set is run, so the results can't be tuned to look good.</p><a href="https://github.com/dannyc7765/llm-wrong-answers">See the LLM eval →</a></div>
-    <div class="card"><h3>Compare against a baseline</h3><p>82% means more next to the same model without documents (2%), or my models next to a clinical score that beat them.</p><a href="https://github.com/dannyc7765/citefirst/blob/main/eval/RESULTS.md">See CiteFirst results →</a></div>
-    <div class="card"><h3>Write up the failures</h3><p>Every serious bug gets a record: what triggered it, the impact, the root cause and the regression test.</p><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">See the incident log →</a></div>
+<section id="projects"><div class="w p">
+  <div>
+    <h2>Debatabase: used by a real team</h2>
+    <p>Emory's debate team uses it to find evidence and prepare for opponents. Eleven debaters used it over a 4-week period.</p>
+    <p>I was one of six developers. I merged 16 pull requests, sped up a slow page, and built the benchmark we used to compare search methods.</p>
+    <p class="m">Next.js, TypeScript, Supabase, Python. The code belongs to the team, so it's private.</p>
   </div>
-</section>
-
-<section id="contact" class="card contact" aria-labelledby="ct-h">
-  <h2 id="ct-h">Hiring a software engineer?</h2>
-  <p>B.A. Computer Science, Emory University, May 2027 · Based in Atlanta</p>
-  <div class="cta">
-    <a class="btn primary" href="mailto:danny.chen@emory.edu">danny.chen@emory.edu</a>
-    <a class="btn" href="https://www.linkedin.com/in/daniel-chen-cs/">LinkedIn</a>
-    <a class="btn" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a>
+  <div class="ba">
+    <div><h3>Scouting page load time</h3><div class="bar"><span>Before</span><i>2.57 seconds</i></div><div class="bar n"><span>After</span><i class="out" style="width:13.2%"><span>0.34 seconds</span></i></div></div>
+    <div><h3>Data requests to load it</h3><div class="bar"><span>Before</span><i>13 requests</i></div><div class="bar n"><span>After</span><i class="out" style="width:15.4%"><span>2 requests</span></i></div></div>
   </div>
-</section>
+</div></section>
 
+<section class="alt"><div class="w p r">
+  <div>
+    <h2>Reqtrail: how long has that job been open?</h2>
+    <p>Job boards don't tell you. Reqtrail checks 200 company job boards and keeps the history, so you can see what's been sitting there.</p>
+    <p>It covered 20,846 postings on its first run, on December 22, 2026. It runs on AWS for an estimated $4 a month and emails me if a run fails.</p>
+    <p class="m">Python, AWS, Terraform, dbt, DuckDB</p>
+    <div class="links"><a href="https://dwkweogb3sy3v.cloudfront.net">Open the live site</a><a href="https://github.com/dannyc7765/reqtrail">Code</a></div>
+  </div>
+  <a href="https://dwkweogb3sy3v.cloudfront.net"><img class="shot" src="img/reqtrail-live.jpg" width="1130" height="740" loading="lazy" alt="Reqtrail listing companies with their open jobs and median days since each was published"></a>
+</div></section>
+
+<section><div class="w p">
+  <div>
+    <h2>WFLCheck: is this trade a win?</h2>
+    <p>Roblox players argue over trades in Discord. Paste the message as is, slang and typos included, and it works out the items and gives a verdict.</p>
+    <p>It knows 720 items, asks when a name could mean two things, and has 299 unit tests behind it.</p>
+    <p class="m">Next.js, TypeScript, PostgreSQL</p>
+    <div class="links"><a href="https://wflcheck.com">Try it at wflcheck.com</a><a href="https://github.com/dannyc7765/wflcheck">Code</a></div>
+  </div>
+  <a href="https://wflcheck.com"><img class="shot" src="img/wflcheck-verdict.jpg" width="800" height="545" loading="lazy" alt="WFLCheck giving a trade a green W: a win, 33 percent more than you give"></a>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2>More projects</h2>
+  <ul class="more">
+    <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 82% right on a one-time test.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
+    <li><b>Ghost Job Detector</b><span>Chrome extension that scores LinkedIn and Indeed jobs for ghost-job risk, with a reason for every point.</span><div><a href="https://github.com/dannyc7765/ghost-job-detector">Code</a></div></li>
+    <li><b>ICU Mortality Audit</b><span>Checked whether a mortality model works for every patient group. For patients 80+, it was close to guessing.</span><div><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a></div></li>
+    <li><b>LLM Wrong Answers</b><span>Measured how often a small AI model invents answers: at least 72.5% of the time when there was none.</span><div><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></div></li>
+    <li><b>Juice Shop Tests</b><span>34 automated tests for a deliberately insecure store, tracking 4 known security holes.</span><div><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">Report</a><a href="https://github.com/dannyc7765/juice-shop-automation-harness">Code</a></div></li>
+  </ul>
+</div></section>
+
+<!-- ABOUT ME: add img/me.jpg and three sentences, then delete the word "hidden". -->
+<section id="about" hidden><div class="w p"><div><h2>About me</h2><p></p></div><img src="data:," data-src="img/me.jpg" alt="Daniel Chen"></div></section>
 </main>
-<footer>Daniel Chen · Static page, no tracking · <a href="https://github.com/dannyc7765/dannyc7765.github.io">Source</a></footer>
-</div>
 
+<section class="end" id="contact"><div class="w">
+  <h2>Hiring? I'm available from May 2027</h2>
+  <p>I'm looking for full-time roles in software, test automation, data, or support and implementation engineering. I live in Atlanta.</p>
+  <div class="cta"><a class="btn f" href="mailto:danny.chen@emory.edu">danny.chen@emory.edu</a><a class="btn" href="Daniel_Chen_Resume.pdf" style="color:#fff">Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/daniel-chen-cs/" style="color:#fff">LinkedIn</a></div>
+</div></section>
+<footer><div class="w">No tracking. <a href="https://github.com/dannyc7765/dannyc7765.github.io">Source</a></div></footer>
+
+<script>
+/* Race: replays measured decode speeds at batch 8, 128-token prompts (kiln BENCHMARKS.md). 8 replies x 64 tokens. */
+(function(){
+  var TOK=512, L=[{r:193.5,c:"#ff6b2c",h:"#ffd9a8"},{r:174.3,c:"#c9b8af",h:"#fff"},{r:31.3,c:"#c9b8af",h:"#fff"}];
+  var lanes=[].slice.call(document.querySelectorAll("#race .lane")), btn=document.getElementById("again"), raf=0, start=0;
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(i,n){
+    var cv=lanes[i].querySelector("canvas"), d=Math.min(window.devicePixelRatio||1,2), W=cv.clientWidth*d, H=W/8;
+    if(cv.width!==Math.round(W)){cv.width=Math.round(W);cv.height=Math.round(H);}
+    var g=cv.getContext("2d"), s=cv.width/64, gap=Math.max(1,s*.16), cols=n/8; g.clearRect(0,0,cv.width,cv.height);
+    for(var y=0;y<8;y++)for(var x=0;x<64;x++){g.fillStyle=x<cols-1.5?L[i].c:x<cols?L[i].h:"#2e221e";g.fillRect(x*s,y*s,s-gap,s-gap);}
+  }
+  function frame(now){
+    var t=(now-start)/1000, live=false;
+    L.forEach(function(l,i){var end=TOK/l.r, u=Math.min(t,end); draw(i,u>=end?TOK+16:u*l.r); lanes[i].querySelector(".t").textContent=u.toFixed(1)+"s"; if(t<end)live=true;});
+    raf=live?requestAnimationFrame(frame):0;
+  }
+  function done(){L.forEach(function(l,i){draw(i,TOK+16);lanes[i].querySelector(".t").textContent=(TOK/l.r).toFixed(1)+"s";});}
+  function go(){cancelAnimationFrame(raf);start=performance.now();raf=requestAnimationFrame(frame);}
+  btn.addEventListener("click",go);
+  addEventListener("resize",function(){if(!raf)done();});
+  if(still)done();else go();
+})();
+</script>
 <script>
 (function(){
   var mode="none", running=false, timers=[];
