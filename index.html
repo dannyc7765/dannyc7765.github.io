@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daniel Chen · Software Engineer</title>
-<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027. Watch an LLM engine I built in C++ race the standard library, then try my live projects.">
+<title>Daniel Chen · Software, Testing and Data</title>
+<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Ten projects, 850+ automated tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
-<meta property="og:title" content="Daniel Chen · Software Engineer">
+<meta property="og:title" content="Daniel Chen · Software, Testing and Data">
 <meta property="og:description" content="I built an AI engine from scratch in C++. Watch it race the standard library.">
 <meta property="og:image" content="https://dannyc7765.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -96,6 +96,13 @@ section h2{font-size:clamp(2rem,4.4vw,3.2rem)}
 .bar.n i{background:var(--fire);color:var(--ink)}
 .bar.n i.out{position:relative;padding:0}.bar.n i.out span{position:absolute;left:calc(100% + .7rem)}
 
+/* tests */
+.tests{display:grid;gap:.45rem}
+.tests div{display:grid;grid-template-columns:11.5rem 1fr;gap:.9rem;align-items:center}
+.tests i{display:flex;align-items:center;font-style:normal;font-weight:700;gap:.6rem}
+.tests i:before{content:"";height:2rem;width:calc((100% - 3.2rem)*var(--n)/299);background:var(--fire)}
+@media (max-width:560px){.tests div{grid-template-columns:8.6rem 1fr}}
+
 /* more */
 .more{list-style:none;margin:1.8rem 0 0;padding:0}
 .more li{display:grid;grid-template-columns:17rem 1fr auto;gap:.3rem 1.5rem;padding:1rem 0;border-top:1px solid var(--line);align-items:baseline}
@@ -110,11 +117,12 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
 </head>
 <body>
 <div class="top"><div class="w">
-  <nav aria-label="Main"><span>Daniel Chen</span><div><a class="x" href="#demo">Demo</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+  <nav aria-label="Main"><span>Daniel Chen</span><div><a class="x" href="#demo">Demo</a><a class="x" href="#testing">Testing</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
   <header class="hero">
     <h1>I built an AI engine from scratch. Watch it race.</h1>
     <div>
       <p>I'm Daniel, a computer science senior at Emory, graduating May 2027. Kiln is my C++ engine for running language models. Here it writes eight replies at once on my laptop, against two engines people really use.</p>
+      <p style="margin-top:.8rem;color:#fff;font-weight:650">Open to entry-level roles in software, test automation, data, applied AI, and technical support or implementation.</p>
       <div class="cta"><a class="btn f" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a><a class="btn" href="https://github.com/dannyc7765">GitHub</a><a class="btn" href="mailto:danny.chen@emory.edu">Email me</a></div>
     </div>
   </header>
@@ -156,7 +164,18 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
   </div>
 </div></section>
 
-<section id="projects"><div class="w p">
+<section id="testing"><div class="w p">
+  <div>
+    <h2>872 automated tests, and what they missed</h2>
+    <p>I test everything I build: units, APIs, browsers, data and what happens when two things run at once. The tests run on every push.</p>
+    <p>Passing tests aren't proof, though. A code review of my purchase API found two serious holes they had missed: buyers could set their own price or spend someone else's money. I fixed both and wrote tests for them.</p>
+    <p class="m">pytest, Playwright, Vitest, GitHub Actions, Docker</p>
+    <div class="links"><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">UI and API test report</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">12 incidents, written up</a></div>
+  </div>
+  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:299">299</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:251">251</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Transactional API</span><i style="--n:77">77</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
+</div></section>
+
+<section id="projects" class="alt"><div class="w p">
   <div>
     <h2>Debatabase: used by a real team</h2>
     <p>Emory's debate team uses it to find evidence and prepare for opponents. Eleven debaters used it over a 4-week period.</p>
@@ -169,7 +188,7 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
   </div>
 </div></section>
 
-<section class="alt"><div class="w p r">
+<section><div class="w p r">
   <div>
     <h2>Reqtrail: how long has that job been open?</h2>
     <p>Job boards don't tell you. Reqtrail checks 200 company job boards and keeps the history, so you can see what's been sitting there.</p>
@@ -180,7 +199,7 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://dwkweogb3sy3v.cloudfront.net"><img class="shot" src="img/reqtrail-live.jpg" width="1130" height="740" loading="lazy" alt="Reqtrail listing companies with their open jobs and median days since each was published"></a>
 </div></section>
 
-<section><div class="w p">
+<section class="alt"><div class="w p">
   <div>
     <h2>WFLCheck: is this trade a win?</h2>
     <p>Roblox players argue over trades in Discord. Paste the message as is, slang and typos included, and it works out the items and gives a verdict.</p>
@@ -191,7 +210,7 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://wflcheck.com"><img class="shot" src="img/wflcheck-verdict.jpg" width="800" height="545" loading="lazy" alt="WFLCheck giving a trade a green W: a win, 33 percent more than you give"></a>
 </div></section>
 
-<section class="alt"><div class="w">
+<section><div class="w">
   <h2>More projects</h2>
   <ul class="more">
     <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 82% right on a one-time test.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
@@ -208,7 +227,7 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
 
 <section class="end" id="contact"><div class="w">
   <h2>Hiring? I'm available from May 2027</h2>
-  <p>I'm looking for full-time roles in software, test automation, data, or support and implementation engineering. I live in Atlanta.</p>
+  <p>I'm looking for an entry-level, full-time role in software, test automation, data, applied AI, or technical support and implementation. I live in Atlanta.</p>
   <div class="cta"><a class="btn f" href="mailto:danny.chen@emory.edu">danny.chen@emory.edu</a><a class="btn" href="Daniel_Chen_Resume.pdf" style="color:#fff">Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/daniel-chen-cs/" style="color:#fff">LinkedIn</a></div>
 </div></section>
 <footer><div class="w">No tracking. <a href="https://github.com/dannyc7765/dannyc7765.github.io">Source</a></div></footer>
