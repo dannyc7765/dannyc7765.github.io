@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daniel Chen · Testing and evaluation for software and AI</title>
-<meta name="description" content="Emory CS senior, graduating May 2027. Five projects in test automation, backend correctness, data validation and LLM evaluation, each with measured results and known limits.">
+<title>Daniel Chen · Software Engineer</title>
+<meta name="description" content="Software engineer and Emory CS senior, graduating May 2027. Ten projects in AI systems, full-stack web, backend, data and testing, with measured results.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
-<meta property="og:title" content="Daniel Chen · I find out where software and AI systems are wrong">
-<meta property="og:description" content="Emory CS, May 2027. A live AI app checked against its sources, a purchase API that survives concurrent load, and more, with measured results.">
+<meta property="og:title" content="Daniel Chen · Software Engineer">
+<meta property="og:description" content="Emory CS, May 2027. An LLM inference engine in C++, a data pipeline on AWS, live web apps and more, with measured results.">
 <meta property="og:image" content="https://dannyc7765.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232440a8'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EDC%3C/text%3E%3C/svg%3E">
@@ -72,6 +72,11 @@ section>p.sub{color:var(--mute);margin:0 0 1.75rem;max-width:42rem}
 .row{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1.25rem;font-weight:600}
 .note{font-size:.9rem;color:var(--mute);border-left:3px solid var(--line);padding-left:.8rem;margin:1rem 0 0}
 
+/* kiln */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:center}
+.shots img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+@media (max-width:760px){.shots{grid-template-columns:1fr}}
+
 /* race demo */
 .demo-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.25rem}
 .toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -127,31 +132,123 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:2rem 0 3rem}
 
 <nav aria-label="Main">
   <b>Daniel Chen</b>
-  <div class="links"><a href="#citefirst">CiteFirst</a><a href="#demo">Concurrency demo</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#kiln">Kiln</a><a href="#projects">Projects</a><a href="#citefirst">CiteFirst</a><a href="#demo">Concurrency demo</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero">
   <div class="pill">Open to full-time roles from May 2027</div>
-  <h1>I find out where software and AI systems are <em>wrong</em>.</h1>
-  <p class="lede">Emory CS senior working in <strong>Python, SQL and TypeScript</strong>. I build things, then try hard to break them: a live AI app that checks every quote it shows, a purchase API tested under simultaneous orders, and evaluations that report their failures.</p>
+  <h1>I build software and <em>measure</em> how well it works.</h1>
+  <p class="lede">Software engineer and Emory CS senior working in <strong>Python, TypeScript, C++ and SQL</strong>. I built an LLM inference engine from scratch, a data pipeline that runs on AWS, and web apps you can try right now.</p>
   <div class="cta">
-    <a class="btn primary" href="https://citefirst.onrender.com/">Try the live app ↗</a>
-    <a class="btn" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a>
+    <a class="btn primary" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a>
+    <a class="btn" href="#projects">See the projects</a>
     <a class="btn" href="https://github.com/dannyc7765">GitHub</a>
     <a class="btn" href="mailto:danny.chen@emory.edu">Email me</a>
   </div>
   <div class="proof" role="list">
+    <div role="listitem"><b>6.2x</b><span>faster decoding than Hugging Face transformers at batch 8, with identical output</span></div>
+    <div role="listitem"><b>20,846</b><span>job postings from 200 companies in the first run of my data pipeline</span></div>
     <div role="listitem"><b>82%</b><span>answer accuracy for CiteFirst on a frozen test set (2% without documents)</span></div>
-    <div role="listitem"><b>3 / 10</b><span>simultaneous orders succeed on a $100 wallet, exactly as they should</span></div>
-    <div role="listitem"><b>450+</b><span>automated tests across five public repos</span></div>
-    <div role="listitem"><b>2,930</b><span>bad clinical readings caught by validation before any model saw them</span></div>
+    <div role="listitem"><b>850+</b><span>automated tests across seven public repos</span></div>
   </div>
 </header>
 
 <main>
 
+<section id="kiln" aria-labelledby="ki-h">
+  <p class="eyebrow">Featured · AI systems</p>
+  <h2 id="ki-h">Kiln: an LLM inference engine written from scratch</h2>
+  <p class="sub">About 3,500 lines of C++20 that load a language model and generate text, with no machine learning framework underneath. Its output matches Hugging Face transformers token for token.</p>
+  <div class="card">
+    <div class="shots">
+      <img src="img/kiln-decode.png" alt="Bar chart of decode speed. At batch 8: Kiln 193 tokens per second, llama.cpp 174, transformers 31. At batch 1: 29, 29 and 19." width="1344" height="704">
+      <img src="img/kiln-demo.gif" alt="Terminal recording of Kiln streaming a chat reply and handling 8 clients at once" width="985" height="694" loading="lazy">
+    </div>
+    <div class="kv">
+      <b>6.2x</b><span>faster decoding than transformers at batch 8, and on par with llama.cpp at 16-bit</span>
+      <b>1.5x</b><span>throughput from continuous batching, with 3.7x lower median time to first token</span>
+      <b>2.2x</b><span>more simultaneous sequences in the same memory with a paged KV cache</span>
+      <b>148/s</b><span>tokens streamed across 16 clients through an OpenAI-compatible server</span>
+    </div>
+    <p class="note">Where it loses: with 4-bit weights, llama.cpp is faster, by 1.4x at batch 1 and 1.1x at batch 8. The benchmarks page has every number. Built with Claude Code.</p>
+    <ul class="tags" aria-label="Built with"><li>C++20</li><li>AVX2</li><li>Multithreading</li><li>CMake</li><li>Python</li></ul>
+    <div class="row"><a href="https://github.com/dannyc7765/kiln">Code</a><a href="https://github.com/dannyc7765/kiln/blob/main/BENCHMARKS.md">Benchmarks</a><a href="https://github.com/dannyc7765/kiln/blob/main/WRITEUP.md">Write-up</a></div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="pr-h">
+  <p class="eyebrow">More work</p>
+  <h2 id="pr-h">Projects</h2>
+  <p class="sub">Each public repo has instructions to run it, its test results, and a list of what it doesn't do.</p>
+  <div class="grid">
+    <article class="card proj">
+      <p class="eyebrow">Live · Python, AWS, Terraform, dbt</p>
+      <h3>Reqtrail</h3>
+      <p>Job boards show what is open today, not how long it has been open. Reqtrail snapshots 200 company boards and publishes the history as a site, an API and free datasets.</p>
+      <div class="big">200 companies</div><div class="bigl">20,846 postings in the first run, December 22, 2026</div>
+      <img src="img/reqtrail.png" alt="Reqtrail's company table with open postings and median days since published" width="1200" height="820" loading="lazy">
+      <div class="row"><a href="https://dwkweogb3sy3v.cloudfront.net">Live site ↗</a><a href="https://github.com/dannyc7765/reqtrail">Code</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Team of 6 · Next.js, TypeScript, Supabase</p>
+      <h3>Debatabase</h3>
+      <p>Research app for the Emory debate team. I merged 16 pull requests, and 11 debaters used the app over a 4-week period.</p>
+      <div class="big">2.57 s → 0.34 s</div><div class="bigl">scouting page load, after cutting 13 data requests to 2</div>
+      <p>I also built a client cache that shares requests in flight, and the benchmark comparing keyword, semantic and hybrid search.</p>
+      <p class="note">The code is private because it belongs to the team.</p>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Live · Next.js, TypeScript, PostgreSQL</p>
+      <h3>WFLCheck</h3>
+      <p>Paste a Roblox trade from Discord and get a win, fair or lose verdict. The parser runs in the browser and handles typos and slang.</p>
+      <div class="big">720 items</div><div class="bigl">in the catalog, backed by 299 unit tests</div>
+      <div class="row"><a href="https://wflcheck.com">wflcheck.com ↗</a><a href="https://github.com/dannyc7765/wflcheck">Code</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Chrome extension · JavaScript</p>
+      <h3>Ghost Job Detector</h3>
+      <p>Scores LinkedIn and Indeed listings for ghost-job risk, gives a reason for every point, and tracks your applications.</p>
+      <div class="big">0 requests</div><div class="bigl">sent anywhere: all data stays in your browser</div>
+      <div class="row"><a href="https://github.com/dannyc7765/ghost-job-detector">Code</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Backend · Python, FastAPI, PostgreSQL</p>
+      <h3>Transactional API Engine</h3>
+      <p>Purchase API with row locks, bearer-token auth and idempotency keys. The tests kill the database connection mid-purchase to prove the rollback.</p>
+      <div class="big">77 tests</div><div class="bigl">14 concurrency · 54 functional · 9 contract</div>
+      <p class="note">Code review found two critical flaws the green test suite missed: a client could set its own price, or spend another user's wallet. Both were fixed, regression-tested and written up.</p>
+      <div class="row"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Data · SQL, Python, Power BI</p>
+      <h3>ICU Mortality Subgroup Audit</h3>
+      <p>Does a mortality model work equally well for every patient group? A DuckDB SQL pipeline over 2,520 ICU stays, with 91 data-validation checks.</p>
+      <div class="big">0.56–0.60</div><div class="bigl">AUROC for patients 80+, close to chance</div>
+      <p>Hospital-grouped cross-validation, plus an honest result: the clinical APACHE IVa score beat my models (0.84 vs 0.75).</p>
+      <img src="img/icu-subgroups.png" alt="Power BI dashboard: model AUROC by patient subgroup with confidence intervals" width="1992" height="1152" loading="lazy">
+      <div class="row"><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit/blob/main/reports/REPORT.md">Report</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">AI evaluation · Python, Hugging Face</p>
+      <h3>LLM Wrong-Answer Evaluation</h3>
+      <p>How often does a small model invent an answer to a question that has none? A 1.5B model on 400 held-out SQuAD 2.0 questions, in four setups, run once.</p>
+      <div class="big">72.5–100%</div><div class="bigl">of unanswerable questions still got an answer</div>
+      <p>I hand-labeled 50 failures to check the AI's labels (Cohen's κ 0.64).</p>
+      <div class="row"><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></div>
+    </article>
+    <article class="card proj">
+      <p class="eyebrow">Test automation · Playwright, TypeScript</p>
+      <h3>OWASP Juice Shop Test Harness</h3>
+      <p>UI and API tests for a deliberately insecure web store: page objects, a typed API client, a smoke gate and 2 parallel CI shards.</p>
+      <div class="big">34 tests</div><div class="bigl">4 real vulnerabilities tracked as expected failures</div>
+      <p>The four: SQL injection, IDOR, XSS and missing server-side validation.</p>
+      <div class="row"><a href="https://github.com/dannyc7765/juice-shop-automation-harness">Code</a><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">Report</a></div>
+    </article>
+  </div>
+</section>
+
 <section id="citefirst" aria-labelledby="cf-h">
-  <p class="eyebrow">Featured · live in production</p>
+  <p class="eyebrow">A closer look · live app</p>
   <h2 id="cf-h">CiteFirst: an AI that has to show its sources</h2>
   <p class="sub">Students ask about Emory degree rules. Every answer quotes the official page, and code checks that each quote really appears there. If the pages don't say, it answers "I don't know."</p>
   <div class="card feature">
@@ -199,47 +296,6 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:2rem 0 3rem}
   </div>
 </section>
 
-<section id="projects" aria-labelledby="pr-h">
-  <p class="eyebrow">More work</p>
-  <h2 id="pr-h">Projects</h2>
-  <p class="sub">Each repo has instructions to run it, its test results, and a list of what it doesn't do.</p>
-  <div class="grid">
-    <article class="card proj">
-      <p class="eyebrow">Backend · Python, FastAPI, PostgreSQL</p>
-      <h3>Transactional API Engine</h3>
-      <p>Purchase API with row locks, bearer-token auth and idempotency keys. The tests kill the database connection mid-purchase to prove the rollback.</p>
-      <div class="big">77 tests</div><div class="bigl">14 concurrency · 54 functional · 9 contract</div>
-      <p class="note">Code review found two critical flaws the green test suite missed: a client could set its own price, or spend another user's wallet. Both were fixed, regression-tested and written up.</p>
-      <div class="row"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Data · SQL, Python, Power BI</p>
-      <h3>ICU Mortality Subgroup Audit</h3>
-      <p>Does a mortality model work equally well for every patient group? A DuckDB SQL pipeline over 2,520 ICU stays, with 91 data-validation checks.</p>
-      <div class="big">0.56–0.60</div><div class="bigl">AUROC for patients 80+, close to chance</div>
-      <p>Hospital-grouped cross-validation, plus an honest result: the clinical APACHE IVa score beat my models (0.84 vs 0.75).</p>
-      <img src="img/icu-subgroups.png" alt="Power BI dashboard: model AUROC by patient subgroup with confidence intervals" width="1992" height="1152" loading="lazy">
-      <div class="row"><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit/blob/main/reports/REPORT.md">Report</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">AI evaluation · Python, Hugging Face</p>
-      <h3>LLM Wrong-Answer Evaluation</h3>
-      <p>How often does a small model invent an answer to a question that has none? A 1.5B model on 400 held-out SQuAD 2.0 questions, in four setups, run once.</p>
-      <div class="big">72.5–100%</div><div class="bigl">of unanswerable questions still got an answer</div>
-      <p>I hand-labeled 50 failures without seeing the AI's labels (Cohen's κ 0.64).</p>
-      <div class="row"><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></div>
-    </article>
-    <article class="card proj">
-      <p class="eyebrow">Test automation · Playwright, TypeScript</p>
-      <h3>OWASP Juice Shop Test Harness</h3>
-      <p>UI and API tests for a deliberately insecure web store: page objects, a typed API client, a smoke gate and 2 parallel CI shards.</p>
-      <div class="big">34 tests</div><div class="bigl">4 real vulnerabilities tracked as expected failures</div>
-      <p>The four: SQL injection, IDOR, XSS and missing server-side validation.</p>
-      <div class="row"><a href="https://github.com/dannyc7765/juice-shop-automation-harness">Code</a><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">Report</a></div>
-    </article>
-  </div>
-</section>
-
 <section aria-labelledby="how-h">
   <p class="eyebrow">How I work</p>
   <h2 id="how-h">Habits you can check in the repos</h2>
@@ -251,7 +307,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:2rem 0 3rem}
 </section>
 
 <section id="contact" class="card contact" aria-labelledby="ct-h">
-  <h2 id="ct-h">Hiring for QA, software, data or AI evaluation?</h2>
+  <h2 id="ct-h">Hiring a software engineer?</h2>
   <p>B.A. Computer Science, Emory University, May 2027 · Based in Atlanta</p>
   <div class="cta">
     <a class="btn primary" href="mailto:danny.chen@emory.edu">danny.chen@emory.edu</a>
