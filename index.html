@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Chen · Software, Testing and Data</title>
-<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Ten projects, 850+ automated tests.">
+<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Twelve projects, 1,050+ automated tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
 <meta property="og:title" content="Daniel Chen · Software, Testing and Data">
@@ -160,19 +160,20 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
       <div><div class="wallet"><span>Wallet balance</span><b id="bal">$100</b><span id="orders">0 orders</span></div><div class="verdict" id="verdict" role="status"></div></div>
     </div>
     <p class="note">This is a simulation. The real version is my Transactional API Engine, where a test fires 10 parallel requests at a PostgreSQL database and expects exactly 3 orders and $10 left.</p>
-    <div class="links"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/tests/concurrency/test_wallet_concurrency.py">The real test</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report: 77 tests passing</a></div>
+    <div class="links"><a href="https://github.com/dannyc7765/transactional-api-engine">Code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/tests/concurrency/test_wallet_concurrency.py">The real test</a><a href="https://dannyc7765.github.io/transactional-api-engine/">Report: 96 tests</a></div>
   </div>
 </div></section>
 
 <section id="testing"><div class="w p">
   <div>
-    <h2>872 automated tests, and what they missed</h2>
+    <h2>1,073 automated tests, and what they missed</h2>
     <p>I test everything I build: units, APIs, browsers, data and what happens when two things run at once. The tests run on every push.</p>
     <p>Passing tests aren't proof, though. An AI code review of my purchase API found two serious holes they had missed: buyers could set their own price or spend someone else's money. Both are fixed, with tests to keep them that way.</p>
-    <p class="m">pytest, Playwright, Vitest, GitHub Actions, Docker</p>
-    <div class="links"><a href="https://dannyc7765.github.io/juice-shop-automation-harness/">UI and API test report</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">12 incidents, written up</a></div>
+    <p>So I built a second suite in Java for the same API. It found two more bugs, which I fixed. Then I planted 12 bugs to test the tests: it caught 10, and I published the 2 it missed.</p>
+    <p class="m">pytest, Playwright, Selenium, JUnit 5, REST Assured, Vitest, GitHub Actions</p>
+    <div class="links"><a href="https://dannyc7765.github.io/java-test-automation/">Java test report</a><a href="https://github.com/dannyc7765/java-test-automation">Java code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">15 incidents, written up</a></div>
   </div>
-  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:299">299</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:251">251</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Transactional API</span><i style="--n:77">77</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
+  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:299">299</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:251">251</i></div><div role="listitem"><span>Transactional API</span><i style="--n:96">96</i></div><div role="listitem"><span>Support Agent</span><i style="--n:96">96</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Java Test Suite</span><i style="--n:86">86</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
 </div></section>
 
 <section id="projects" class="alt"><div class="w p">
@@ -210,7 +211,18 @@ footer{background:var(--char);color:#b9aba4;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://wflcheck.com"><img class="shot" src="img/wflcheck-verdict.jpg" width="800" height="545" loading="lazy" alt="WFLCheck giving a trade a green W: a win, 33 percent more than you give"></a>
 </div></section>
 
-<section><div class="w">
+<section><div class="w p r">
+  <div>
+    <h2>Support Agent: AI drafts, a person decides</h2>
+    <p>It reads a support ticket, searches the help articles and drafts a reply with its sources. Nothing is sent or changed until someone approves it, and unclear or risky tickets go straight to a person.</p>
+    <p>I tested it once on 50 made-up tickets set aside before tuning. It reached the right outcome on all 50, against 37 for a simple keyword system. That mostly means the test was too easy, so I also published the flaws the scoring missed.</p>
+    <p class="m">Python, LangGraph, ChromaDB, Claude API, PostgreSQL, React</p>
+    <div class="links"><a href="https://github.com/dannyc7765/support-agent">Code and full results</a></div>
+  </div>
+  <a href="https://github.com/dannyc7765/support-agent"><img class="shot" src="img/support-agent.jpg" width="1130" height="759" loading="lazy" alt="Support Agent showing a drafted reply to a made-up ticket, with buttons to approve or reject it"></a>
+</div></section>
+
+<section class="alt"><div class="w">
   <h2>More projects</h2>
   <ul class="more">
     <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 82% right on a one-time test.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
