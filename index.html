@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Chen, software and test automation</title>
-<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Twelve projects, 1,050+ automated tests.">
+<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Twelve projects, 1,150+ automated tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
 <meta property="og:title" content="Daniel Chen, software and test automation">
@@ -115,7 +115,7 @@ section h2{font-size:clamp(2rem,4.4vw,3.2rem)}
 .tests{display:grid;gap:.45rem}
 .tests div{display:grid;grid-template-columns:11.5rem 1fr;gap:.9rem;align-items:center}
 .tests i{display:flex;align-items:center;font-style:normal;font-weight:700;gap:.6rem}
-.tests i:before{content:"";height:2rem;width:calc((100% - 3.2rem)*var(--n)/299);background:var(--fire)}
+.tests i:before{content:"";height:2rem;width:calc((100% - 3.2rem)*var(--n)/345);background:var(--fire)}
 @media (max-width:560px){.tests div{grid-template-columns:8.6rem 1fr}}
 
 /* more */
@@ -140,7 +140,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
       <div class="cta"><a class="btn f" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a><a class="btn" href="mailto:danny.chen@emory.edu">Email me</a><a class="btn" href="https://github.com/dannyc7765">GitHub</a></div>
       <ul class="proof">
         <li><a href="#projects">16 merged pull requests on an app Emory's debate team uses</a></li>
-        <li><a href="#testing">1,073 automated tests across nine public projects</a></li>
+        <li><a href="#testing">1,197 automated tests across nine public projects</a></li>
         <li><a href="#engine">An AI engine in C++ that writes 6.2x faster than Hugging Face's library</a></li>
       </ul>
     </div>
@@ -188,14 +188,14 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
 
 <section id="testing"><div class="w p">
   <div>
-    <h2>1,073 automated tests, and what they missed</h2>
+    <h2>1,197 automated tests, and what they missed</h2>
     <p>I test everything I build: units, APIs, browsers, data and what happens when two things run at once. The tests run on every push.</p>
     <p>Passing tests aren't proof, though. An AI code review of my purchase API found two serious holes they had missed: buyers could set their own price or spend someone else's money. Both are fixed, with tests to keep them that way.</p>
     <p>So I built a second suite in Java for the same API. It found two more bugs, which I fixed. Then I planted 12 bugs to test the tests: it caught 10, and I published the 2 it missed.</p>
     <p class="m">pytest, Playwright, Selenium, JUnit 5, REST Assured, Vitest, GitHub Actions</p>
     <div class="links"><a href="https://dannyc7765.github.io/java-test-automation/">Java test report</a><a href="https://github.com/dannyc7765/java-test-automation">Java code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">15 incidents, written up</a></div>
   </div>
-  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:299">299</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:251">251</i></div><div role="listitem"><span>Transactional API</span><i style="--n:96">96</i></div><div role="listitem"><span>Support Agent</span><i style="--n:96">96</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Java Test Suite</span><i style="--n:86">86</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
+  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:345">345</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:329">329</i></div><div role="listitem"><span>Transactional API</span><i style="--n:96">96</i></div><div role="listitem"><span>Support Agent</span><i style="--n:96">96</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Java Test Suite</span><i style="--n:86">86</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
 </div></section>
 
 <section id="projects" class="alt"><div class="w p">
@@ -226,7 +226,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
   <div>
     <h2>WFLCheck: is this trade a win?</h2>
     <p>Roblox players argue over trades in Discord. Paste the message as is, slang and typos included, and it works out the items and gives a verdict.</p>
-    <p>It knows 720 items, asks when a name could mean two things, and has 299 unit tests behind it.</p>
+    <p>It knows 720 items, asks when a name could mean two things, and has 345 unit tests behind it.</p>
     <p class="m">Next.js, TypeScript, PostgreSQL</p>
     <div class="links"><a href="https://wflcheck.com">Try it at wflcheck.com</a><a href="https://github.com/dannyc7765/wflcheck">Code</a></div>
   </div>
@@ -247,7 +247,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
 <section class="alt"><div class="w">
   <h2>More projects</h2>
   <ul class="more">
-    <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 82% right on a one-time test.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
+    <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 76% right on 50 new questions its pages cover.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
     <li><b>Ghost Job Detector</b><span>Chrome extension that scores LinkedIn and Indeed jobs for ghost-job risk, with a reason for every point.</span><div><a href="https://github.com/dannyc7765/ghost-job-detector">Code</a></div></li>
     <li><b>ICU Mortality Audit</b><span>Checked whether a mortality model works for every patient group. For patients 80+, it was close to guessing.</span><div><a href="https://github.com/dannyc7765/icu-mortality-subgroup-audit">Code</a></div></li>
     <li><b>LLM Wrong Answers</b><span>Measured how often a small AI model invents answers: at least 72.5% of the time when there was none.</span><div><a href="https://github.com/dannyc7765/llm-wrong-answers">Code</a></div></li>
