@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Chen, software and test automation</title>
-<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Twelve projects, 1,150+ automated tests.">
+<meta name="description" content="Daniel Chen, Emory CS senior graduating May 2027, open to entry-level roles in software, test automation, data and technical support. Thirteen projects, 1,250+ automated tests.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannyc7765.github.io/">
 <meta property="og:title" content="Daniel Chen, software and test automation">
@@ -140,7 +140,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
       <div class="cta"><a class="btn f" href="Daniel_Chen_Resume.pdf">Résumé (PDF)</a><a class="btn" href="mailto:danny.chen@emory.edu">Email me</a><a class="btn" href="https://github.com/dannyc7765">GitHub</a></div>
       <ul class="proof">
         <li><a href="#projects">16 merged pull requests on an app Emory's debate team uses</a></li>
-        <li><a href="#testing">1,197 automated tests across nine public projects</a></li>
+        <li><a href="#testing">1,285 automated tests across ten public projects</a></li>
         <li><a href="#engine">An AI engine in C++ that writes 6.2x faster than Hugging Face's library</a></li>
       </ul>
     </div>
@@ -188,14 +188,14 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
 
 <section id="testing"><div class="w p">
   <div>
-    <h2>1,197 automated tests, and what they missed</h2>
+    <h2>1,285 automated tests, and what they missed</h2>
     <p>I test everything I build: units, APIs, browsers, data and what happens when two things run at once. The tests run on every push.</p>
     <p>Passing tests aren't proof, though. An AI code review of my purchase API found two serious holes they had missed: buyers could set their own price or spend someone else's money. Both are fixed, with tests to keep them that way.</p>
     <p>So I built a second suite in Java for the same API. It found two more bugs, which I fixed. Then I planted 12 bugs to test the tests: it caught 10, and I published the 2 it missed.</p>
     <p class="m">pytest, Playwright, Selenium, JUnit 5, REST Assured, Vitest, GitHub Actions</p>
     <div class="links"><a href="https://dannyc7765.github.io/java-test-automation/">Java test report</a><a href="https://github.com/dannyc7765/java-test-automation">Java code</a><a href="https://github.com/dannyc7765/transactional-api-engine/blob/main/INCIDENTS.md">15 incidents, written up</a></div>
   </div>
-  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:345">345</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:329">329</i></div><div role="listitem"><span>Transactional API</span><i style="--n:96">96</i></div><div role="listitem"><span>Support Agent</span><i style="--n:96">96</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Java Test Suite</span><i style="--n:86">86</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
+  <div class="tests" role="list" aria-label="Automated tests per project"><div role="listitem"><span>WFLCheck</span><i style="--n:345">345</i></div><div role="listitem"><span>CiteFirst</span><i style="--n:329">329</i></div><div role="listitem"><span>Transactional API</span><i style="--n:96">96</i></div><div role="listitem"><span>Support Agent</span><i style="--n:96">96</i></div><div role="listitem"><span>ICU Mortality Audit</span><i style="--n:91">91</i></div><div role="listitem"><span>Switchboard</span><i style="--n:88">88</i></div><div role="listitem"><span>Java Test Suite</span><i style="--n:86">86</i></div><div role="listitem"><span>Reqtrail</span><i style="--n:69">69</i></div><div role="listitem"><span>Ghost Job Detector</span><i style="--n:51">51</i></div><div role="listitem"><span>Juice Shop</span><i style="--n:34">34</i></div></div>
 </div></section>
 
 <section id="projects" class="alt"><div class="w p">
@@ -213,6 +213,17 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
 
 <section><div class="w p r">
   <div>
+    <h2>Switchboard: which class can I take next?</h2>
+    <p>Mark the Emory CS and math classes you've finished, and it lights up the ones you can take next. Search for any class to see what it unlocks.</p>
+    <p>I checked its answers against a second solver, written separately, on 12,000 random course histories. They agreed every time.</p>
+    <p class="m">React, TypeScript, Playwright. Unofficial, and not endorsed by Emory.</p>
+    <div class="links"><a href="https://dannyc7765.github.io/course-planner/">Try it live</a><a href="https://github.com/dannyc7765/course-planner">Code</a></div>
+  </div>
+  <a href="https://dannyc7765.github.io/course-planner/"><img class="shot" src="img/switchboard.jpg" width="1028" height="628" loading="lazy" alt="Switchboard's course map: finished classes in white, classes you can take next in yellow, locked classes in dark green"></a>
+</div></section>
+
+<section class="alt"><div class="w p">
+  <div>
     <h2>Reqtrail: how long has that job been open?</h2>
     <p>Job boards don't tell you. Reqtrail checks 200 company job boards and keeps the history, so you can see what's been sitting there.</p>
     <p>It covered 20,846 postings on its first run, on December 22, 2026. It runs on AWS for an estimated $4 a month and emails me if a run fails.</p>
@@ -222,7 +233,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://dwkweogb3sy3v.cloudfront.net"><img class="shot" src="img/reqtrail-live.jpg" width="1130" height="740" loading="lazy" alt="Reqtrail listing companies with their open jobs and median days since each was published"></a>
 </div></section>
 
-<section class="alt"><div class="w p">
+<section><div class="w p r">
   <div>
     <h2>WFLCheck: is this trade a win?</h2>
     <p>Roblox players argue over trades in Discord. Paste the message as is, slang and typos included, and it works out the items and gives a verdict.</p>
@@ -233,7 +244,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://wflcheck.com"><img class="shot" src="img/wflcheck-verdict.jpg" width="800" height="545" loading="lazy" alt="WFLCheck giving a trade a green W: a win, 33 percent more than you give"></a>
 </div></section>
 
-<section><div class="w p r">
+<section class="alt"><div class="w p">
   <div>
     <h2>Support Agent: AI drafts, a person decides</h2>
     <p>It reads a support ticket, searches the help articles and drafts a reply with its sources. Nothing is sent or changed until someone approves it, and unclear or risky tickets go straight to a person.</p>
@@ -244,7 +255,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
   <a href="https://github.com/dannyc7765/support-agent"><img class="shot" src="img/support-agent.jpg" width="1130" height="759" loading="lazy" alt="Support Agent showing a drafted reply to a made-up ticket, with buttons to approve or reject it"></a>
 </div></section>
 
-<section class="alt"><div class="w">
+<section><div class="w">
   <h2>More projects</h2>
   <ul class="more">
     <li><b>CiteFirst</b><span>Answers Emory policy questions and checks every quote against its source. 76% right on 50 new questions its pages cover.</span><div><a href="https://citefirst.onrender.com/">Live</a><a href="https://github.com/dannyc7765/citefirst">Code</a></div></li>
@@ -255,7 +266,7 @@ footer{background:var(--char);color:#b4c1ee;padding:0 0 2rem;font-size:.9rem}foo
   </ul>
 </div></section>
 
-<section id="how"><div class="w p">
+<section id="how" class="alt"><div class="w p">
   <div><h2>What you can expect from me</h2></div>
   <div class="how">
     <p>Working software, with proof that it works. My tests run on every push, my benchmarks show where I lose, and when something breaks, I write down why and how it was fixed.</p>
