@@ -3,8 +3,7 @@ Software | Applied AI | Data | Test Automation | Available May 2027
 Atlanta, GA | danny.chen@emory.edu | linkedin.com/in/daniel-chen-cs | github.com/dannyc7765 | dannyc7765.github.io
 PDF version: https://dannyc7765.github.io/Daniel_Chen_Resume.pdf
 CS senior who ships working software and proves it works: 13 projects, 4 live sites and 1,300+ automated tests across
-full-stack web, backend, applied AI, cloud data pipelines, test automation and low-level C++. Uses Claude Code daily, and
-reviews and tests what it writes. Seeking an entry-level role in software, applied AI, data, QA automation, or technical
+full-stack web, backend, applied AI, cloud data pipelines, test automation and low-level C++. Seeking an entry-level role in software, applied AI, data, QA automation, or technical
 support and implementation.
 - Teamwork: merged 16 pull requests on a six-person team; cut a page load from 2.57 s to about 0.34 s.
 - Applied AI: built an agent that got 50 of 50 synthetic test tickets right, against 37 for keyword search.
